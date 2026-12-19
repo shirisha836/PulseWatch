@@ -9,23 +9,37 @@ exports.receiveHeartbeat = async (req, res) => {
     });
 
     if (!service) {
-      return res.status(404).json({ message: "Invalid heartbeat token" });
+      return res.status(404).json({
+        message: "Invalid heartbeat token"
+      });
     }
 
-    service.lastSeenAt = new Date();
+    const heartbeatAt = new Date();
+    service.lastSeenAt = heartbeatAt;
     service.status = "healthy";
     await service.save();
 
-    await Incident.findOneAndUpdate(
-      { service: service._id, status: "open" },
-      { status: "resolved", resolvedAt: new Date() }
+    await Incident.updateMany(
+      {
+        service: service._id,
+        status: "open"
+      },
+      {
+        $set: {
+          status: "resolved",
+          resolvedAt: heartbeatAt
+        }
+      }
     );
 
     res.json({
       message: "Heartbeat received successfully",
       status: service.status
     });
+
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res.status(500).json({
+      message: error.message
+    });
   }
 };

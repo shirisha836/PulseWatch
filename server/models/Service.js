@@ -11,10 +11,12 @@ const serviceSchema = new mongoose.Schema(
     },
     heartbeatInterval: {
       type: Number,
+      min: 1,
       default: 30
     },
     timeoutThreshold: {
       type: Number,
+      min: 1,
       default: 60
     },
     heartbeatToken: {
@@ -24,12 +26,12 @@ const serviceSchema = new mongoose.Schema(
     },
     lastSeenAt: {
       type: Date,
-      default: Date.now
+      default: null
     },
     status: {
       type: String,
-      enum: ["healthy", "down"],
-      default: "healthy"
+      enum: ["pending", "healthy", "down"],
+      default: "pending"
     }
   },
   { timestamps: true }

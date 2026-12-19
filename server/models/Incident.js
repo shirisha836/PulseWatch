@@ -29,4 +29,12 @@ const incidentSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
+incidentSchema.index(
+  { service: 1 },
+  {
+    unique: true,
+    partialFilterExpression: { status: "open" }
+  }
+);
+
 module.exports = mongoose.model("Incident", incidentSchema);
