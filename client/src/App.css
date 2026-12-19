@@ -375,6 +375,14 @@
 .status-badge.down > span {
   background: #f87171;
 }
+.status-badge.pending {
+  color: #fbbf24;
+  background: #3d321b;
+}
+
+.status-badge.pending > span {
+  background: #fbbf24;
+}
 
 .last-seen small,
 .last-seen span {

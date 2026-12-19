@@ -36,20 +36,23 @@ function App() {
       setServices(serviceData);
       setIncidents(incidentData);
       setError("");
-    } catch (err) {
-      setError("Cannot connect to PulseWatch server. Make sure the backend is running.");
+    } catch {
+  setError("Cannot connect to PulseWatch server. Make sure the backend is running.");
     } finally {
       setLoading(false);
     }
   };
 
-  useEffect(() => {
-    fetchData();
+ useEffect(() => {
+  const initialFetch = setTimeout(fetchData, 0);
 
-    const interval = setInterval(fetchData, 10000);
+  const interval = setInterval(fetchData, 10000);
 
-    return () => clearInterval(interval);
-  }, []);
+  return () => {
+    clearTimeout(initialFetch);
+    clearInterval(interval);
+  };
+}, []);
 
   const healthyCount = services.filter(
     (service) => service.status === "healthy"
@@ -355,11 +358,7 @@ function App() {
                     </div>
                   </div>
 
-                  <div
-                    className={`status-badge ${
-                      service.status === "healthy" ? "healthy" : "down"
-                    }`}
-                  >
+                 <div className={`status-badge ${service.status}`}>
                     <span></span>
                     {service.status}
                   </div>
